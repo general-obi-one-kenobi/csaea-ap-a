@@ -9,6 +9,15 @@ public class ReadFilesTester {
 
         ReadFiles.countLines("grades.txt");
          ReadFiles.countTokens("lorem.txt");
-        ReadFiles.countTokensLongerThan("lorem.txt");
+        ReadFiles.countTokensLongerThan("lorem.txt", 3);
+
+        ArrayList<Integer> scores = ReadFiles.printRecords("grades.txt");
+
+        ReadFiles.readScores("grades.txt");
+
     }
+
+  
+
+
 }
