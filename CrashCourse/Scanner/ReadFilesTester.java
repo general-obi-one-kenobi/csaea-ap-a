@@ -8,12 +8,13 @@ public class ReadFilesTester {
         ReadFiles.fileContains("lorem.txt", "cat");
 
         ReadFiles.countLines("grades.txt");
-         ReadFiles.countTokens("lorem.txt");
+        ReadFiles.countTokens("lorem.txt");
         ReadFiles.countTokensLongerThan("lorem.txt", 3);
 
-        ArrayList<Integer> scores = ReadFiles.printRecords("grades.txt");
+        ReadFiles.printRecords("grades.txt");
 
         ReadFiles.readScores("grades.txt");
+        ReadFiles.passing("grades.txt",80);
 
     }
 

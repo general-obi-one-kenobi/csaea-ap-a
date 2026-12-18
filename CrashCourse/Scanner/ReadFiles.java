@@ -178,5 +178,23 @@ public class ReadFiles {
      * Example: grades.txt, 90  ->  [Ada, Katherine]
      * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
      */
+    public static ArrayList<String> passing(String filename, int cutoff) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> passingStudents = new ArrayList<String>();
+        String passingStudent = "";
+        while (s.hasNext()) {
+            
+            String name = s.next();
+            int score = s.nextInt();
 
+            if (score >= cutoff) {
+                passingStudent = name;
+                passingStudents.add(passingStudent);
+            }
+
+        }
+        s.close();
+        System.out.println(passingStudents);
+        return passingStudents;
+    }
 }
