@@ -15,6 +15,7 @@ public class ReadFilesTester {
 
         ReadFiles.readScores("grades.txt");
         ReadFiles.passing("grades.txt",80);
+        ReadFiles.receiptTotal("microcenter_receipt.txt");
 
     }
 

@@ -197,4 +197,49 @@ public class ReadFiles {
         System.out.println(passingStudents);
         return passingStudents;
     }
+
+    //CHALLENGE 4
+    public static double receiptTotal(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        double total = 0.0;
+        while (s.hasNext()) {
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
+            String itemName = parts[0];
+            double itemTotal = Double.parseDouble(parts[1]) * Integer.parseInt(parts[2]);
+            total += itemTotal;
+            System.out.println(itemName + " " + itemTotal);
+        }
+        System.out.println(total);
+        return total;   
+    }
+
+    //CHALLENGE 5
+    public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> notWorking = new ArrayList<String>();
+        double total = 0.0;
+        while (s.hasNext()) {
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
+            String itemName = parts[0];
+            String itemCategory = "[" + parts[1] "]";
+            String status = "OK";
+            boolean works = Boolean.parseBoolean(parts[3]);
+            if (works) {
+                status = "OK";
+            }
+            else {
+                status = "DEAD"
+                if (itemCategory.equals(category)) {
+                    notWorking.add(itemName);
+                }
+            }
+            System.out.println(itemName + " " + itemCategory + " " + status);
+        }
+        System.out.println(notWorking);
+        return notWorking;
+    }
+
+
 }
