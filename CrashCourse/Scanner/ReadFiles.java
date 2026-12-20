@@ -223,19 +223,19 @@ public class ReadFiles {
             String line = s.nextLine();
             String[] parts = line.split(" ");
             String itemName = parts[0];
-            String itemCategory = "[" + parts[1] "]";
+            String itemCategory = parts[1];
             String status = "OK";
-            boolean works = Boolean.parseBoolean(parts[3]);
+            boolean works = Boolean.parseBoolean(parts[2]);
             if (works) {
                 status = "OK";
             }
             else {
-                status = "DEAD"
+                status = "DEAD";
                 if (itemCategory.equals(category)) {
                     notWorking.add(itemName);
                 }
             }
-            System.out.println(itemName + " " + itemCategory + " " + status);
+            System.out.println(itemName + " " + "[" + itemCategory +"]" + " " + status);
         }
         System.out.println(notWorking);
         return notWorking;
